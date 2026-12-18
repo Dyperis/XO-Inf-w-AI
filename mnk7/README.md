@@ -67,3 +67,12 @@ g++ -O2 -std=c++17 -o sst search_strip_tiles.cpp && ./sst
   308/314/370/415/475/515 vs the paper's 308/314/371/415/475/515.
   Breaker wins among the pruned set: n=7 113 (paper 114), n=8 148 (paper 150); Codex and Claude solvers agree on
   all 318 n=7 labels (`./s 7 pos < support7.txt`).
+
+## 4. One-ended 4×n game L(n) — 2026-12-18
+Right-end special targets removed (and the redundant row windows starting in column 1). L(n) is a sub-family of
+the full 4×N family for every N ≥ n, so a Maker win in some L(n0) would kill the 4×n reduction for all N ≥ n0.
+* Breaker wins L(5), L(6) (Claude), L(7) (Claude, Codex, Gemini), L(8), L(9), L(10) (Codex).
+* L(10): all 40 Maker openings were solved as separate jobs (22.6 billion search calls); in every case Breaker's
+  first reply is on the short pair {(2,1),(1,2)}. Gemini's targeted Maker-win searches at L(10) timed out.
+* Breaker certificates for L(n) are still too large to store, so n ≥ 8 rests on Codex's solver (tested against
+  2,018,016 brute-force positions) for now.
