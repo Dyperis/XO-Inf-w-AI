@@ -60,3 +60,10 @@ g++ -O2 -std=c++17 -o sst search_strip_tiles.cpp && ./sst
   (The certificates themselves are on Si's Mac, `~/.gemini/antigravity/scratch/mnk7/pns4n/certs/`.)
 * Codex's independent alpha-beta solver (on Si's Mac, `~/projects/mnk7-codex/`): empty board Maker n=4–13,
   Fig. 2 Breaker n=7–9, one-ended Breaker n=7–9, n=10 in progress.
+* `table3_support_enum.py` (+ `t3lib.py`): enumerates the paper's Table III "support" (first Breaker-to-move
+  positions after forced replies, mirror-merged). `python3 table3_support_enum.py 7 8 9 10 11 12`.
+  Without pruning: 318/320/380/420/480/520 (matches Codex). With Maker dominance pruning (skip a cell private to one
+  live target when that target has a shared cell; one representative if all cells private):
+  308/314/370/415/475/515 vs the paper's 308/314/371/415/475/515.
+  Breaker wins among the pruned set: n=7 113 (paper 114), n=8 148 (paper 150); Codex and Claude solvers agree on
+  all 318 n=7 labels (`./s 7 pos < support7.txt`).

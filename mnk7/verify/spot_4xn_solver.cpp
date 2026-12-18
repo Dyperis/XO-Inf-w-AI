@@ -40,7 +40,8 @@ bool solve(u64 m,u64 b,int turn){
   }
   memo[turn][key^(u64)turn]=r; return r;
 }
-int main(int argc,char**argv){ n=atoi(argv[1]); string mode=argv[2]; bool one=(argc>3&&string(argv[3])=="one"); build(one);
+int main(int argc,char**argv){ n=atoi(argv[1]); string mode=argv[2];
+  if(mode=="pos"){ build(false); string line; while(getline(cin,line)){ if(line.empty())continue; string b=line.substr(0,line.find(' ')); u64 m=0,bb=0; int r=1,c=1; for(char ch:b){ if(ch=='/'){r++;c=1;continue;} if(ch=='M')m|=B(r,c); if(ch=='B')bb|=B(r,c); c++; } calls=0; memo[0].clear(); memo[1].clear(); bool w=solve(m,bb,1); printf("%s %s %lld\n",b.c_str(),w?"M":"B",calls);} return 0; } bool one=(argc>3&&string(argv[3])=="one"); build(one);
   bool r; auto t0=chrono::steady_clock::now();
   if(mode=="root") r=solve(0,0,0); else r=solve(B(1,1)|B(4,1),B(2,1),1);
   double s=chrono::duration<double>(chrono::steady_clock::now()-t0).count();
