@@ -1,0 +1,12 @@
+SUCCESS! M=7 W=4 R=2 S=14 trials=2 tested=2 min_mx=2 cnt2=1
+y=0: T0(sh=0,id=0) T0(sh=0,id=1) T0(sh=0,id=2) T0(sh=0,id=3) 
+y=1: T1(sh=0,id=0) T1(sh=0,id=1) T1(sh=-1,id=2) T1(sh=0,id=3) 
+y=2: T1(sh=0,id=4) T0(sh=0,id=4) T0(sh=0,id=5) T0(sh=0,id=6) 
+y=3: T0(sh=0,id=7) T1(sh=0,id=5) T0(sh=0,id=8) T0(sh=0,id=9) 
+y=4: T1(sh=0,id=6) T0(sh=0,id=10) T1(sh=0,id=7) T1(sh=0,id=8) 
+y=5: T1(sh=0,id=9) T1(sh=-1,id=10) T1(sh=0,id=11) T1(sh=-1,id=12) 
+y=6: T0(sh=0,id=11) T0(sh=0,id=12) T1(sh=-1,id=13) T0(sh=0,id=13) 
+Tile 0 clauses (11): 112 14336 112 896 1344 5138 8776 15 152 545 292
+Tile 1 clauses (11): 176 12392 448 257 5632 11 15 7680 593 1042 2052
+M=8 W=3 R=2 S=12: no solution in 1109 trials (tested=720, best_min_mx=3, best_cnt2=0)
+M=9 W=4 R=3 S=12: no solution in 944 trials (tested=216, best_min_mx=2, best_cnt2=2)
