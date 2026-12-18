@@ -50,3 +50,13 @@ python3 check3.py
 # optional: regenerate tiles
 g++ -O2 -std=c++17 -o sst search_strip_tiles.cpp && ./sst
 ```
+
+## 3. 4×n truncated game (arXiv 2107.05363) — 2026-12-18
+* `spot_4xn_solver.cpp`: Claude's small independent solver. `./s N root` (empty board), `./s N fig` (paper Fig. 2,
+  Breaker to move), `./s N root one` (one-ended: right-end special targets removed).
+  Results: empty board Maker wins n=4–8; Fig. 2 Breaker wins n=7; one-ended Breaker wins n=5–7.
+* `cert_checker_4xn.cpp`: replays Gemini's CERT_V1 Maker-win proof trees against a target set built
+  independently. All 11 certificates for n=4–14 are VALID; 7 deliberately corrupted copies were all rejected.
+  (The certificates themselves are on Si's Mac, `~/.gemini/antigravity/scratch/mnk7/pns4n/certs/`.)
+* Codex's independent alpha-beta solver (on Si's Mac, `~/projects/mnk7-codex/`): empty board Maker n=4–13,
+  Fig. 2 Breaker n=7–9, one-ended Breaker n=7–9, n=10 in progress.
