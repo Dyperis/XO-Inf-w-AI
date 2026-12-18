@@ -80,3 +80,5 @@ the full 4×N family for every N ≥ n, so a Maker win in some L(n0) would kill 
   out (600 s / 900 s), and its L(10) Maker-win searches all timed out. Codex's L(11): the first 6 openings each hit
   the 20-minute cap (5–7 billion calls), so L(11) is out of reach with the current method. Breaker certificates
   need pairing-strategy leaves before n ≥ 8 can be independently checked.
+* Final L(11) (Codex, 13:30 UTC): all 44 openings timed out at 20 minutes (378 billion calls total); no winner
+  for either side. L(11) is unresolved.
