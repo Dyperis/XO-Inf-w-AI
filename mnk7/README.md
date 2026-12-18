@@ -76,3 +76,7 @@ the full 4×N family for every N ≥ n, so a Maker win in some L(n0) would kill 
   first reply is on the short pair {(2,1),(1,2)}. Gemini's targeted Maker-win searches at L(10) timed out.
 * Breaker certificates for L(n) are still too large to store, so n ≥ 8 rests on Codex's solver (tested against
   2,018,016 brute-force positions) for now.
+* Update 07:40 UTC: Gemini independently confirms Breaker wins L(7) (uncertified); its L(8)/L(9) df-pn runs timed
+  out (600 s / 900 s), and its L(10) Maker-win searches all timed out. Codex's L(11): the first 6 openings each hit
+  the 20-minute cap (5–7 billion calls), so L(11) is out of reach with the current method. Breaker certificates
+  need pairing-strategy leaves before n ≥ 8 can be independently checked.
