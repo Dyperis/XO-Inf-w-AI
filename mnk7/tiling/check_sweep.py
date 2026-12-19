@@ -4,7 +4,7 @@
 #     minimal families,
 #  3. checks that each such family has a cert file in certdir with exactly that target set, and that every
 #     cert is a valid Maker-win strategy (check_maker_cert.check).
-import sys, os, itertools
+import sys, os, itertools, multiprocessing
 from check_maker_cert import check
 def traces2(H, n, s, K=7):
     # lattice of tile translates: (x,y) -> (x+n, y), (x+s, y+H)
@@ -23,6 +23,9 @@ def traces2(H, n, s, K=7):
                     bid, loc = reduce(x, y); pieces.setdefault(bid, set()).add(loc)
                 lines.add(frozenset(frozenset(v) for v in pieces.values()))
     return lines
+def _one(p):
+    try: check(p); return 0
+    except ValueError: return 1
 def main():
     H, n, s, slack = map(int, sys.argv[1:5]); d = sys.argv[5]
     L = traces2(H, n, s)
@@ -38,11 +41,9 @@ def main():
         with open(os.path.join(d, fn)) as f: hdr = f.readline().split(); k = int(hdr[2]); T = frozenset(int(f.readline()) for _ in range(k))
         certs[T] = fn
     missing = [F for F in fams if F not in certs]
-    bad = 0
-    for T, fn in certs.items():
-        try: check(os.path.join(d, fn))
-        except ValueError: bad += 1
+    with multiprocessing.Pool(int(os.environ.get('NPROC', '1'))) as pool:
+        bad = sum(pool.map(_one, [os.path.join(d, fn) for fn in certs.values()], chunksize=16))
     extra = sum(1 for T in certs if T not in fams)
     print(f"check H={H} n={n} s={s} slack={slack}: line_classes={len(L)} families={len(fams)} certs={len(certs)} "
           f"missing={len(missing)} invalid={bad} extra={extra} -> {'ALL MAKER (checked)' if not missing and not bad and not extra else 'NOT ALL CHECKED'}")
-main()
+if __name__ == '__main__': main()

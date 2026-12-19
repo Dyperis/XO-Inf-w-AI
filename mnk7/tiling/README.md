@@ -52,3 +52,7 @@ boundaries, so triples appear away from corners).  For H >= 7 and s = 0 the only
 corner lines per tile; `corner_enum.py 20 20 0` shows Breaker wins the triples-only family for all 4096 choices, so
 corners alone are not fatal for large blocks -- the interaction with 4-pieces along the edges is what must be tested
 (H=7, H=8 runs in progress).
+
+**H=8, n=7, s=0 (slack 0):** all 4096 distinct families MAKER by `enum_assign` (max 379k calls; 4 chunks).
+NOT yet independently checked: the certificates total 1.1 GB and the Python check did not finish in 30 min on 2 cores.
+Next session: a faster (C++) DAG checker, or certificates without the trivially-won positions.
