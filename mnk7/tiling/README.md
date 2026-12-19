@@ -19,3 +19,36 @@ Why: height 4 forces 2-cell pieces (a diagonal can split 2+2 at a corner). Heigh
 diagonals passing near the 4-way block corners still give ~15+ triples clustered at the corners, and Maker wins there.
 Next: (1) optimise the assignment near corners (search, not greedy), (2) interlocking non-rectangular tiles,
 like the verified (7,inf,7) strip tiling in ../verify.
+
+## 2026-12-18 (evening): exhaustive assignment search with checked Maker certificates
+New files: `mkopts.py` (line options), `enum_assign.cpp` (enumerates every assignment, solves each distinct
+family with its own MB solver, writes a Maker-win strategy DAG per family), `check_maker_cert.py` (independent
+DAG checker), `check_sweep.py` (regenerates the line pieces with separate lattice-reduction code, re-enumerates
+all families in Python, demands a valid cert for every one), `sweep_assign.sh`, `corners.py`, `corner_enum.py`, `core.py`.
+
+"slack 0" = each line may be assigned any of its **largest** pieces (all ties explored); minimal families deduplicated.
+Shifts s and n-s are mirror images, so s = 0..n/2 only.
+
+| H | n | s | distinct families | result (every family) |
+|---|---|---|---|---|
+| 5 | 5 | 0,1,2 | 16, 128, 144 | MAKER, all certs checked |
+| 5 | 6 | 0,1,2,3 | 16, 64, 128, 1296 | MAKER, checked |
+| 5 | 7 | 0,1,2,3 | 256, 64, 16, 1152 | MAKER, checked |
+| 5 | 8 | 0..4 | 256, 256, 16, 144, 1024 | MAKER, checked |
+| 5 | 9 | 0 | 256 | MAKER, checked |
+| 6 | 5 | 0,1,2 | 16, 128, 144 | MAKER, checked |
+| 6 | 6 | 0..3 | 16, 64, 128, 1296 | MAKER, checked |
+
+So for these (H, n, s) **no** max-piece assignment works.  Not covered yet: slack >= 1 (smaller pieces allowed; the
+space is 1e13–1e28, needs oracle-guided search), H=5 n>=9 s>=1, H=6 n>=7, H=7, H=8.
+
+Corruption test: deleting a DAG position, an illegal move, and a changed move were all rejected by the checker.
+(Changing an unused target is correctly *not* detected by the DAG checker; `check_sweep.py` catches family
+mismatches because it rebuilds the families itself.)
+
+Structure (via `core.py`, inclusion-minimal Maker-win subfamilies): for H=5 the Maker wins use only 4-9 targets,
+e.g. four 3-cell diagonal pieces through one mid-height cell (H=5 forces diagonals to cross two horizontal
+boundaries, so triples appear away from corners).  For H >= 7 and s = 0 the only lines with max piece <= 3 are 24
+corner lines per tile; `corner_enum.py 20 20 0` shows Breaker wins the triples-only family for all 4096 choices, so
+corners alone are not fatal for large blocks -- the interaction with 4-pieces along the edges is what must be tested
+(H=7, H=8 runs in progress).
