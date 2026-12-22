@@ -56,3 +56,38 @@ corners alone are not fatal for large blocks -- the interaction with 4-pieces al
 **H=8, n=7, s=0 (slack 0):** all 4096 distinct families MAKER by `enum_assign` (max 379k calls; 4 chunks).
 NOT yet independently checked: the certificates total 1.1 GB and the Python check did not finish in 30 min on 2 cores.
 Next session: a faster (C++) DAG checker, or certificates without the trivially-won positions.
+
+## 2026-12-21: corner-window method — slack-0 rectangular s=0 tilings fail for EVERY size H, n >= 6 in 6..24 (checked)
+Idea: Maker-Breaker monotonicity. If Maker (first) wins a **subfamily** of a tile family, Maker wins the family. So for
+each slack-0 assignment it is enough to find one small window (6x6 at a tile corner) whose targets alone are a Maker win.
+This keeps every game at <= 36 cells, independent of the tile size.
+
+New files:
+* `corner_all.py H n 0 W1 W2 out` (s=0): window families at the 4 corners, reflected to top-left; 4096 assignments ->
+  only **16 distinct corner families**; solved with `enum_assign` (exact memo): 12 MAKER, 4 BREAKER, and every one of
+  the 4096 assignments has at least one MAKER corner.
+* `corner_gen.py H n s W1 W2 out` (any s): windows at every offset along the top/bottom edges, translation-canonical.
+* `solve_cover.py dir limit`: greedy cover, writes a cert per MAKER window family.
+* `check_corner.py H n [-s S] certs...`: **independent checker**. Rebuilds the lines with `check_sweep.traces2` (not
+  gen2), enumerates all slack-0 assignments of the WHOLE tile (no window logic), validates each cert with
+  `check_maker_cert.check`, and demands for every assignment a cert + placement p with every target of p(cert)
+  containing a target of the assignment's family.
+* `corner_certs/s0_w6/c*.txt` (12 certs, 828 KB), `corner_certs/range_check_s0_w6.log`.
+
+Results (all slack 0 = each line to one of its largest pieces, all ties):
+| tiling | result |
+|---|---|
+| s=0, every H, n with 6 <= H, n <= 24 (361 pairs), plus 30x30, 40x50, 64x64, 13x101 | **ALL MAKER (checked)** with the same 12 corner certs. Subsumes the unchecked H=8 n=7 result. |
+| s=2, 20x20 | ALL MAKER (checked), 150 cert placements |
+| s=1, 20x20 | 20 of 4096 assignments not covered by 6x6 windows (solver and checker agree on 20) |
+| s=3 / s=4, 20x20 | 1296 / 2688 of 9216 not covered (s=3 checker agrees: 1296) |
+| s=5 / 6 / 7, 20x20 | 576/1024, 512/2048, 2304/4096 not covered |
+| **s=8, 9, 10, 20x20** | **no 6x6 window is a Maker win for any assignment** (4096 uncovered each; windows: 46 BREAKER + 14 UNKNOWN at s=8) |
+| s=10, 20x20, 7x9 windows | first families all UNKNOWN at 3e7 calls (63-cell games too slow); run cut at 500 s |
+
+"Not covered" is NOT a Breaker win: a larger window or the whole tile may still be a Maker win.
+Interpretation: at s=0 the 4-way corner is fatal for every tile size, so rectangular grid tilings are dead.
+Large brick shifts (T-junction corners, s ~ n/2) are the surviving rectangular candidates; next test them with larger
+windows (needs a faster solver or pairing-based Breaker proofs for the window games).
+Corruption tests: changed move and deleted position -> cert INVALID, nothing covered; a target shrunk by one cell ->
+cert still valid but covers 0 assignments; dropping 5 of 12 certs -> 169 uncovered.

@@ -1,0 +1,1 @@
+check_corner H=20 n=20 s=2: line_classes=1600 tie_lines=10 assignments=1024 covered=1024 uncovered=0 valid_cert_placements=150 -> ALL MAKER (checked)
