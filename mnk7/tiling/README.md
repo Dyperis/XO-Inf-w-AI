@@ -91,3 +91,38 @@ Large brick shifts (T-junction corners, s ~ n/2) are the surviving rectangular c
 windows (needs a faster solver or pairing-based Breaker proofs for the window games).
 Corruption tests: changed move and deleted position -> cert INVALID, nothing covered; a target shrunk by one cell ->
 cert still valid but covers 0 assignments; dropping 5 of 12 certs -> 169 uncovered.
+
+## 2026-12-23: faster exact window solver `mb2`; 6x6 brick-shift windows now fully decided
+New files: `mb2.cpp` (exact MB solver, <= 63 cells: memo on the *normalised residual family*, component splitting
+with exact sum rules, b-matching pairing leaf, shared-pair pairing leaf with node budget PB, Erdos-Selfridge cuts;
+`./mb2 limit [certfile]`, cert in the check_maker_cert format), `mb3.cpp` (depth-bounded Maker-win prover; never
+claims Breaker), `solve_cover.py dir limit mb2`.
+
+Cross-check of mb2 against enum_assign (independent code) on all 128 6x6 window families of 20x20 s=3 and s=8:
+no disagreement on the 116 that enum_assign decides; mb2 also decides the 12 that enum_assign left UNKNOWN at 3e7
+calls (10 BREAKER, 2 MAKER; max 2.7M mb2 calls).
+
+20x20 brick tilings, slack 0, 6x6 windows on the top/bottom edges (mb2, 3e7 calls), uncovered counts confirmed by
+`check_corner.py -s S` with the new certs:
+| s | uncovered (before, enum_assign) | uncovered now | checker |
+|---|---|---|---|
+| 1 | 20/4096 | 20/4096 | 20/4096 |
+| 3 | 1296/9216 | 1296/9216 | (agrees, 2026-12-21) |
+| 4 | 2688/9216 | 2688/9216 | 2688/9216 |
+| 5 | 576/1024 | 576/1024 | 576/1024 |
+| 6 | 512/2048 | 512/2048 | 1024/4096 (*) |
+| 7 | 2304/4096 | **1600/4096** | 1600/4096 |
+| 8 | 4096/4096 | **3136/4096** | 3136/4096 (2 new MAKER windows, fam 38/52, 9 Maker moves deep) |
+| 9 | 4096/4096 | 4096/4096, all 62 window families BREAKER (mb2, exact) | — |
+| 10 | 4096/4096 | 4096/4096, all 54 window families BREAKER (mb2, exact) | — |
+(*) the checker's `traces2` sees one extra tie line class at s=6 (pieces differing only by a 1-cell piece, which
+gen2 drops), so every count doubles; the covered fraction (75%) is identical.
+Window BREAKER verdicts are solver-only and prove nothing about the tile (a window is a subfamily).
+Corruption tests on the new s=8 certs: changed move / deleted position -> INVALID; a target shrunk by one cell ->
+the cert covers nothing (960 -> 512 covered).
+
+Negative (speed): windows of 48-63 cells (5x10, 4x12, 6x8, 7x9) are out of reach: mb2 times out at 35 s per family
+and the bounded prover mb3 at 20 s (the 6x6 Maker wins already need 9 Maker moves).
+Remark: a 20x20 tile contains every 7-line of the 20x20 rectangle as a whole-piece target, so a Breaker win for such
+a tile includes a Breaker win of Maker-Breaker 7-in-a-row on 20x20 -- only a structured (pairing-based) proof can
+give that.  Brute force can only ever rule large tiles OUT; small tiles (H, n <= ~9) are where a proof can come from.
