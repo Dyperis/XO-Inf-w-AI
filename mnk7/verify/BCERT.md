@@ -31,8 +31,8 @@ BLAKE2b digests to save memory (a collision could only skip a re-check).
 |---|---|---|---|
 | L(4)–L(7) | BREAKER, ≤ 0.3 s | 36 / 295 / 744 / 2,467 | VALID |
 | L(8) | BREAKER, 4 s, 2.7e5 calls | 24,022 (also checked in P format: 290,891 nodes) | VALID (≈16 s) |
-| L(9) | BREAKER, 135 s, 6.5e6 calls | 499,990 (135 MB, regenerate with `QLEAF=1 ./bcert 9 one L9.cert`) | see README / STATUS |
-| L(10) | per root move (`ROOT=x`): x = 0, 1, 38, 39 BREAKER (110–205 s each) | partial | not yet |
+| L(9) | BREAKER, 135 s, 6.5e6 calls | 499,990 (135 MB, regenerate with `QLEAF=1 ./bcert 9 one L9.cert`) | VALID: 4 runs `--digest --roots` 0–8, 9–17, 18–26, 27–35 (211–266 s each) |
+| L(10) | per root move (`ROOT=x`): x = 0–4 and 35–39 BREAKER (106–351 s each); 30 moves not run | partial | not yet |
 Full 4×n (both ends) n=5,6,7: MAKER (consistent with the known empty-board Maker wins).
 
 Corruption tests (all rejected unless noted): on the L(7) P-format certificate, 5 seeds each of changed Breaker
