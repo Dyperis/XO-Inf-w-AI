@@ -40,3 +40,26 @@ reply, dropped Maker move, dropped pair, moved pair endpoint, ES leaf turned int
 certificate checked as the FULL game — INVALID; on the L(8) Q/S certificate, M node turned into Q (3/3 INVALID),
 child pointer redirected to the root (3/3 INVALID), dropped Maker move (INVALID). One changed Breaker reply in L(8)
 was still VALID: that alternative reply also wins (the checker re-verified the whole subtree under it).
+
+## 2026-12-28: fast C++ checker and L(10) per-root-move certificates
+New `check_bcert_fast.cpp` — a **third implementation** of the checker, written from the format spec above (no code
+shared with `bcert.cpp` or `check_bcert.py`). Same rules; visited (node, residual) pairs are memoised by a 128-bit
+hash. Both checkers now take `--partial`: a `ROOT=x` certificate (header `BCERT_V1 PARTIAL`) lists only some root
+Maker moves; each listed one is verified completely and the checker prints which ones. A root move's subtree is
+self-contained, so "Breaker wins L(n)" = every one of the 4n root moves verified, possibly across several
+partial certificates and sessions (same argument as `--roots`). Without `--partial` a PARTIAL cert is rejected.
+
+**Agreement with the Python checker:** L(4)–L(8) all VALID, and on L(8) both report exactly 260,349 node visits and
+236,329 leaf checks; on L(10) root move 5 both report exactly 3,536,597 visits / 3,213,413 leaf checks.
+Speed: L(8) 0.9 s (Python 16 s); one L(10) root move 15–40 s (Python ~8 min).
+**Corruption tests (C++):** L(8): changed Breaker reply 4/5 INVALID (the 5th reply also wins; the subtree was
+re-verified), dropped Maker move 5/5, M→Q 5/5, child redirected to root 5/5, Q→E 5/5, E→Z 5/5, swapped S children
+5/5 INVALID; L(7) cert read as the FULL game INVALID; on the L(10) root-5 partial cert: changed reply 3/3, dropped Maker
+move 2/2, M→Q 2/2, child→root 2/2 INVALID; PARTIAL cert without `--partial` INVALID.
+
+**L(10), CHECKED (C++ checker), 13 of 40 root Maker moves: 0, 2, 5–15** — each is a Breaker win (root 5 also checked
+by the Python checker). Per-move solver/checker numbers and certificate hashes are in `L10_progress.txt`
+(certs 157k–730k nodes, 69–150 MB; regenerate deterministically, not committed).
+Not yet checked: 1, 3, 4, 16–39 (1, 3, 4, 35–39 are BREAKER by the solver in the 2026-12-25 session; 16–34 never run).
+Root 1 hit the 540 s timeout this time (machine was shared by 4 jobs); rerun it alone.
+Resume: `QLEAF=1 ROOT=x timeout 540 ./bcert 10 one L10_x.cert && ./check_bcert_fast L10_x.cert --partial`, one job per core.
