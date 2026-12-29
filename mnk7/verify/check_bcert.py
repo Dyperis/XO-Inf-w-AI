@@ -93,6 +93,7 @@ def find_pairing(R):
     return pairs
 
 DIGEST = False
+PARTIAL = False   # --partial: root (from ROOT=... ./bcert) lists only some Maker moves; each listed one is verified
 ROOTS = None      # --roots a,b,..: verify the root node fully but descend only into these root Maker moves
 def digest(R):
     """--digest: remember verified (node, residual) pairs by a 128-bit BLAKE2b digest to save memory.
@@ -101,7 +102,8 @@ def digest(R):
 
 def load(path):
     with (gzip.open(path, "rt") if path.endswith(".gz") else open(path)) as f:
-        assert f.readline().strip() == "BCERT_V1"
+        hdr = f.readline().strip()
+        assert hdr == "BCERT_V1" or (PARTIAL and hdr == "BCERT_V1 PARTIAL")
         game = f.readline().split()[1]
         n = int(f.readline().split()[1])
         k = int(f.readline().split()[1])
@@ -110,9 +112,12 @@ def load(path):
 
 def check(game, n, nodes):
     R0 = minimal(targets(n, game == "ONE"))
+    U0 = 0
+    for a in R0:
+        U0 |= a
     seen = set()                   # (node, residual) pairs already verified
     stack = [(0, R0)]
-    leaves = 0; skipped = []
+    leaves = 0; skipped = []; done_roots = []
     while stack:
         c, R = stack.pop()
         if not (0 <= c < len(nodes)):
@@ -179,7 +184,11 @@ def check(game, n, nodes):
             if len(v) != 3 * k:
                 return False, "node %d: malformed M" % c
             xs = [v[3 * i] for i in range(k)]
-            if len(set(xs)) != k or sum(1 << x for x in xs) != U:
+            if c == 0 and PARTIAL:
+                if len(set(xs)) != k or sum(1 << x for x in xs) & ~U:
+                    return False, "root: listed Maker moves not distinct cells of union(R0)"
+                done_roots.extend(xs)
+            elif len(set(xs)) != k or sum(1 << x for x in xs) != U:
                 return False, "node %d: Maker moves listed != union of live targets" % c
             for i in range(k):
                 x, y, ch = v[3 * i], v[3 * i + 1], v[3 * i + 2]
@@ -201,6 +210,8 @@ def check(game, n, nodes):
         else:
             return False, "node %d: unknown kind %s" % (c, kind)
     extra = "" if not skipped else "; ONLY root Maker moves %s checked, %d others skipped" % (sorted(ROOTS & set(range(64))), len(skipped))
+    if PARTIAL:
+        extra += "; PARTIAL certificate: root Maker moves verified %s of %d" % (sorted(done_roots), bin(U0).count("1"))
     return True, "%d node visits, %d leaf checks%s" % (len(seen), leaves, extra)
 
 def corrupt(nodes, kind, seed):
@@ -225,6 +236,8 @@ def corrupt(nodes, kind, seed):
     return nodes, i
 
 if __name__ == "__main__":
+    if "--partial" in sys.argv:
+        PARTIAL = True; sys.argv.remove("--partial")
     if "--digest" in sys.argv:
         DIGEST = True; sys.argv.remove("--digest")
     for i, a in enumerate(sys.argv):
