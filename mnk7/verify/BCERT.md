@@ -32,7 +32,7 @@ BLAKE2b digests to save memory (a collision could only skip a re-check).
 | L(4)–L(7) | BREAKER, ≤ 0.3 s | 36 / 295 / 744 / 2,467 | VALID |
 | L(8) | BREAKER, 4 s, 2.7e5 calls | 24,022 (also checked in P format: 290,891 nodes) | VALID (≈16 s) |
 | L(9) | BREAKER, 135 s, 6.5e6 calls | 499,990 (135 MB, regenerate with `QLEAF=1 ./bcert 9 one L9.cert`) | VALID: 4 runs `--digest --roots` 0–8, 9–17, 18–26, 27–35 (211–266 s each) |
-| L(10) | per root move (`ROOT=x`): x = 0–4 and 35–39 BREAKER (106–351 s each); 30 moves not run | partial | not yet |
+| L(10) | BREAKER, per root move (`ROOT=x`), all 40 moves, 79–440 s each | 40 partial certs, 157k–1.21M nodes | **VALID: all 40 root moves (C++), completed 2026-12-30** |
 Full 4×n (both ends) n=5,6,7: MAKER (consistent with the known empty-board Maker wins).
 
 Corruption tests (all rejected unless noted): on the L(7) P-format certificate, 5 seeds each of changed Breaker
@@ -63,3 +63,25 @@ by the Python checker). Per-move solver/checker numbers and certificate hashes a
 Not yet checked: 1, 3, 4, 16–39 (1, 3, 4, 35–39 are BREAKER by the solver in the 2026-12-25 session; 16–34 never run).
 Root 1 hit the 540 s timeout this time (machine was shared by 4 jobs); rerun it alone.
 Resume: `QLEAF=1 ROOT=x timeout 540 ./bcert 10 one L10_x.cert && ./check_bcert_fast L10_x.cert --partial`, one job per core.
+
+## 2026-12-30: L(10) completed — CHECKED: Breaker wins L(10)
+The remaining 27 root Maker moves (1, 3, 4, 16–39) were solved with `QLEAF=1 ROOT=x timeout 540 ./bcert 10 one`
+(79–330 s each, 4,388 s total, one solver per core) and each certificate was checked with `check_bcert_fast --partial`:
+**27/27 VALID**, 0 INVALID. Together with the 13 moves of 2026-12-28, every one of the 40 root Maker moves of L(10)
+has a checked Breaker certificate, so **Breaker wins the one-ended game L(10)** (checked; previously Codex's
+solver-only result). Certificates 171k–1.21M nodes; hashes and counts per move in `L10_progress.txt`; regenerating
+gives the same hash (roots 1, 4, 16, 31 regenerated twice, identical SHA-256). Peak solver memory ≈3 GB per job,
+so two jobs plus a checker fit the 7 GB workspace only just (a third process got OOM-killed once).
+
+**Second checker:** the Python checker `check_bcert.py --partial` also says VALID on root 31 (2,281,652 node visits,
+2,100,849 leaf checks — identical counts to the C++ checker); root 5 was cross-checked the same way on 2026-12-28.
+The other 38 roots are checked by the C++ checker only.
+
+**Corruption tests on the root-31 certificate** (`corrupt_bcert.py`, 3 seeds each): dropped Maker move 3/3, child
+pointer redirected to the root 3/3, Q leaf → E 3/3, root move relabelled 3/3 INVALID; changed Breaker reply 2/3
+INVALID — the third (node 70883, reply 28→23) is VALID in **both** checkers with identical counts: that reply also
+wins with the same shared subtree (both checkers memoise on (node, residual), so the subtree was re-verified for the
+new residual). Partial cert read without `--partial`: INVALID.
+
+Next: L(11) is out of reach for this solver as is (Codex: 44/44 openings >20 min). Options: stronger leaves (pairing
+on the residual after one Breaker move, i.e. 2-ply lookahead), or per-root-move + per-Breaker-reply splitting.

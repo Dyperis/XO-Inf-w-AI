@@ -28,3 +28,59 @@ root 13 sha=f5bf9c3bf99616b6 | C++: VALID (ONE n=10, 203683 nodes, 2569278 node 
 root 14 sha=f374f1c28d9b5533 | C++: VALID (ONE n=10, 461740 nodes, 5538999 node visits, 5077261 leaf checks). Root Maker moves verified (1 of 40): 14
 root 2 sha=fd3b2fa142d8b502 | C++: VALID (ONE n=10, 729614 nodes, 7708927 node visits, 6979315 leaf checks). Root Maker moves verified (1 of 40): 2
 root 15 sha=fe78337470444c08 | C++: VALID (ONE n=10, 701055 nodes, 8057607 node visits, 7356554 leaf checks). Root Maker moves verified (1 of 40): 15
+# 2026-12-30 session (two queues, one solver per core; solver line then C++ checker line):
+# root 1 rc=0 n=10 one-ended targets=39 result=BREAKER calls=3891885 nodes=3769003 memo=3769003/5938 117.4s
+root 1 sha=8c55bec249e8e859 | C++: VALID (ONE n=10, 306260 nodes, 3767666 node visits, 3461408 leaf checks). Root Maker moves verified (1 of 40): 1 
+# root 16 rc=0 n=10 one-ended targets=39 result=BREAKER calls=11522496 nodes=10703033 memo=10703033/135167 188.4s
+root 16 sha=a910daea485c8d3b | C++: VALID (ONE n=10, 975349 nodes, 10653987 node visits, 9678640 leaf checks). Root Maker moves verified (1 of 40): 16 
+# root 18 rc=0 n=10 one-ended targets=39 result=BREAKER calls=7863909 nodes=7416417 memo=7416417/60744 158.7s
+root 18 sha=1aa75f3131d7e1eb | C++: VALID (ONE n=10, 677928 nodes, 7397023 node visits, 6719097 leaf checks). Root Maker moves verified (1 of 40): 18 
+# root 20 rc=0 n=10 one-ended targets=39 result=BREAKER calls=2241996 nodes=2183354 memo=2183354/2413 79.2s
+root 20 sha=4f016e278d3665b4 | C++: VALID (ONE n=10, 171307 nodes, 2182682 node visits, 2011377 leaf checks). Root Maker moves verified (1 of 40): 20 
+# root 22 rc=0 n=10 one-ended targets=39 result=BREAKER calls=7328533 nodes=6793100 memo=6793100/81643 154.3s
+root 22 sha=7f6e0b9d0625c5ad | C++: VALID (ONE n=10, 672597 nodes, 6775183 node visits, 6102588 leaf checks). Root Maker moves verified (1 of 40): 22 
+# root 24 rc=0 n=10 one-ended targets=39 result=BREAKER calls=5747628 nodes=5360597 memo=5360597/64118 119.8s
+root 24 sha=9a249c34ae46b13e | C++: VALID (ONE n=10, 476780 nodes, 5293000 node visits, 4816222 leaf checks). Root Maker moves verified (1 of 40): 24 
+# root 26 rc=0 n=10 one-ended targets=39 result=BREAKER calls=10087612 nodes=9236756 memo=9236756/192323 155.5s
+root 26 sha=76266165040627f5 | C++: VALID (ONE n=10, 855768 nodes, 9171555 node visits, 8315789 leaf checks). Root Maker moves verified (1 of 40): 26 
+# root 28 rc=0 n=10 one-ended targets=39 result=BREAKER calls=8556921 nodes=8061360 memo=8061360/61917 186.3s
+root 28 sha=22fa192b74667d7e | C++: VALID (ONE n=10, 744608 nodes, 8039105 node visits, 7294499 leaf checks). Root Maker moves verified (1 of 40): 28 
+# root 30 rc=0 n=10 one-ended targets=39 result=BREAKER calls=3931254 nodes=3817236 memo=3817236/7215 142.7s
+root 30 sha=f3380b3b08ad544e | C++: VALID (ONE n=10, 302586 nodes, 3816399 node visits, 3513815 leaf checks). Root Maker moves verified (1 of 40): 30 
+# root 32 rc=0 n=10 one-ended targets=39 result=BREAKER calls=2866722 nodes=2723372 memo=2723372/11044 85.5s
+root 32 sha=311fa3d32471ae5f | C++: VALID (ONE n=10, 240854 nodes, 2720932 node visits, 2480080 leaf checks). Root Maker moves verified (1 of 40): 32 
+# root 34 rc=0 n=10 one-ended targets=39 result=BREAKER calls=9004383 nodes=8441906 memo=8441906/61602 198.0s
+root 34 sha=b76875b766c9e140 | C++: VALID (ONE n=10, 766658 nodes, 8421259 node visits, 7654603 leaf checks). Root Maker moves verified (1 of 40): 34 
+# root 36 rc=0 n=10 one-ended targets=39 result=BREAKER calls=8128391 nodes=7565530 memo=7565530/115475 146.2s
+root 36 sha=b10cdc47008c401c | C++: VALID (ONE n=10, 679546 nodes, 7522298 node visits, 6842754 leaf checks). Root Maker moves verified (1 of 40): 36 
+# root 38 rc=0 n=10 one-ended targets=39 result=BREAKER calls=8305952 nodes=7858671 memo=7858671/44196 162.2s
+root 38 sha=af383fe69ac0c1c3 | C++: VALID (ONE n=10, 714986 nodes, 7846959 node visits, 7131975 leaf checks). Root Maker moves verified (1 of 40): 38 
+# root 4 rc=0 n=10 one-ended targets=39 result=BREAKER calls=5354194 nodes=5084118 memo=5084118/25663 129.3s
+root 4 sha=5126227784fe504a | C++: VALID (ONE n=10, 430567 nodes, 5062297 node visits, 4631732 leaf checks). Root Maker moves verified (1 of 40): 4 
+# root 17 rc=0 n=10 one-ended targets=39 result=BREAKER calls=10820849 nodes=10003678 memo=10003678/149423 185.4s
+root 17 sha=112992f6cc008d6a | C++: VALID (ONE n=10, 931567 nodes, 9950675 node visits, 9019110 leaf checks). Root Maker moves verified (1 of 40): 17 
+# root 19 rc=0 n=10 one-ended targets=39 result=BREAKER calls=5707921 nodes=5514842 memo=5514842/13996 183.0s
+root 19 sha=bc9f46287b2ebee9 | C++: VALID (ONE n=10, 468332 nodes, 5510852 node visits, 5042522 leaf checks). Root Maker moves verified (1 of 40): 19 
+# root 21 rc=0 n=10 one-ended targets=39 result=BREAKER calls=8678533 nodes=8321528 memo=8321528/28483 227.4s
+root 21 sha=c77716c4261f3f56 | C++: VALID (ONE n=10, 730908 nodes, 8314626 node visits, 7583720 leaf checks). Root Maker moves verified (1 of 40): 21 
+# root 23 rc=0 n=10 one-ended targets=39 result=BREAKER calls=7437918 nodes=7032065 memo=7032065/33689 226.6s
+root 23 sha=255ca119478df392 | C++: VALID (ONE n=10, 647337 nodes, 7024615 node visits, 6377280 leaf checks). Root Maker moves verified (1 of 40): 23 
+# root 25 rc=0 n=10 one-ended targets=39 result=BREAKER calls=5222013 nodes=4955233 memo=4955233/42822 111.6s
+root 25 sha=54884f85200d8405 | C++: VALID (ONE n=10, 398129 nodes, 4942979 node visits, 4544852 leaf checks). Root Maker moves verified (1 of 40): 25 
+# root 27 rc=0 n=10 one-ended targets=39 result=BREAKER calls=10943115 nodes=10088274 memo=10088274/146613 172.1s
+root 27 sha=c7f038049551ffc7 | C++: VALID (ONE n=10, 961169 nodes, 10043967 node visits, 9082800 leaf checks). Root Maker moves verified (1 of 40): 27 
+# root 29 rc=0 n=10 one-ended targets=39 result=BREAKER calls=5708274 nodes=5515081 memo=5515081/13999 183.5s
+root 29 sha=a552022b98f16ebf | C++: VALID (ONE n=10, 468362 nodes, 5511100 node visits, 5042740 leaf checks). Root Maker moves verified (1 of 40): 29 
+# root 31 rc=0 n=10 one-ended targets=39 result=BREAKER calls=2354575 nodes=2283290 memo=2283290/3344 119.5s
+root 31 sha=fa102cecc3219620 | C++: VALID (ONE n=10, 180805 nodes, 2281652 node visits, 2100849 leaf checks). Root Maker moves verified (1 of 40): 31 
+# root 33 rc=0 n=10 one-ended targets=39 result=BREAKER calls=13465272 nodes=12517863 memo=12517863/96822 289.5s
+root 33 sha=9d55545cfa048368 | C++: VALID (ONE n=10, 1211109 nodes, 12426208 node visits, 11215101 leaf checks). Root Maker moves verified (1 of 40): 33 
+# root 35 rc=0 n=10 one-ended targets=39 result=BREAKER calls=4328760 nodes=4121150 memo=4121150/21633 87.1s
+root 35 sha=615f9df3367de60d | C++: VALID (ONE n=10, 340130 nodes, 4114388 node visits, 3774260 leaf checks). Root Maker moves verified (1 of 40): 35 
+# root 37 rc=0 n=10 one-ended targets=39 result=BREAKER calls=5101208 nodes=4782580 memo=4782580/53533 84.1s
+root 37 sha=1a52fa254782808e | C++: VALID (ONE n=10, 422010 nodes, 4763855 node visits, 4341847 leaf checks). Root Maker moves verified (1 of 40): 37 
+# root 39 rc=0 n=10 one-ended targets=39 result=BREAKER calls=5233829 nodes=5011242 memo=5011242/19832 165.3s
+root 39 sha=54394dec53bb0a15 | C++: VALID (ONE n=10, 432165 nodes, 5005776 node visits, 4573613 leaf checks). Root Maker moves verified (1 of 40): 39 
+# root 3 rc=0 n=10 one-ended targets=39 result=BREAKER calls=12832335 nodes=11990350 memo=11990350/48875 329.5s
+root 3 sha=413c7136503aa8db | C++: VALID (ONE n=10, 1182352 nodes, 11902380 node visits, 10720030 leaf checks). Root Maker moves verified (1 of 40): 3 
+# => all 40 root Maker moves (0-39) of L(10) now have C++-checked Breaker certificates. Breaker wins L(10).

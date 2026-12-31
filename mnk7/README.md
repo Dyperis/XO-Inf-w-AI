@@ -87,6 +87,7 @@ the full 4×N family for every N ≥ n, so a Maker win in some L(n0) would kill 
   **L(4)–L(9) Breaker wins are now independently checked.** L(8): 24,022 nodes, checked in ~16 s (certs for L(4)–L(8)
   in `verify/bcerts/`). L(9): 6.5 M solver calls, 135 s, 499,990-node certificate (135 MB, not committed; regenerate
   with `QLEAF=1 ./bcert 9 one L9.cert`), checked in four `--roots` pieces covering all 36 root moves (211–266 s each).
-  L(10): root moves 0–4 and 35–39 solved BREAKER one at a time (`ROOT=x`, 106–351 s each), solver only, not checked.
+  L(10): **CHECKED (2026-12-30)** — all 40 root Maker moves have Breaker certificates (`ROOT=x`, 79–440 s each), each
+  VALID under `check_bcert_fast --partial`; see `verify/BCERT.md` and `verify/L10_progress.txt`.
   Corruption tests: 25/25 random corruptions of the L(7) pairing-format cert and 7/7 of the L(8) cert rejected; one
   changed Breaker reply stayed VALID because that reply also wins.
