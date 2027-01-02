@@ -126,3 +126,34 @@ and the bounded prover mb3 at 20 s (the 6x6 Maker wins already need 9 Maker move
 Remark: a 20x20 tile contains every 7-line of the 20x20 rectangle as a whole-piece target, so a Breaker win for such
 a tile includes a Breaker win of Maker-Breaker 7-in-a-row on 20x20 -- only a structured (pairing-based) proof can
 give that.  Brute force can only ever rule large tiles OUT; small tiles (H, n <= ~9) are where a proof can come from.
+
+## 2027-01-01: interlocking (polyomino) fundamental domains, with a k=8 calibration
+New files: `poly.py` (any lattice in Hermite normal form (d1,0),(off,d2) + any fundamental domain T; line pieces,
+greedy slack-0 assignment `family`, a "pair-first" assignment `family_pair` = max-weight matching of cell pairs, then
+greedy), `polysearch.py` (cheap local search on the tile shape: moves replace a cell p by p+v, v a short lattice vector,
+keeping T connected, span < 12; score = #pairs, sum 2^-|t|, max cell weight; then mb2), `polyopt.py` (same moves,
+objective = depth of the shortest Maker win found by `mb3`, DMAX 14; any NOPROOF goes to exact `mb2`),
+`k8cal.py` (rectangles, any K), `cover_check.py` (independent coverage check: owner translate found by solving
+z - p in L for every p in T; no poly.py code), `poly_runs/` (jsonl + logs).
+
+Cross-check: `poly.line_options` agrees with `gen2.lines_traces` (pieces of size >= 2) on all 225 rectangles
+H=4..8, n=5..10, every s.
+
+**Calibration (k = 8, a known draw):** the 5x5 square tiling (lattice (5,0),(0,5)) with the greedy slack-0 family
+(20 targets: 4 triples, 16 fours) is a **Breaker win** under `mb2` (exact) and under the separate solver `mb`
+(1.6M calls). `cover_check.py`: all 400 8-lines checked, 0 uncovered; corruption tests: one target dropped -> 20
+uncovered; same family read as K=7 -> 64 uncovered. (Solver-only Breaker verdict, two implementations; a Breaker
+certificate was not produced.) So the pipeline can detect a tiling draw where one exists. The local search also
+found two non-rectangular 5x5-lattice tiles with the same family statistics (BREAKER). k=8 other lattices of area
+20-40: 104 MAKER, 24 UNKNOWN (2e6 calls) with greedy; 130/130 MAKER with pair-first.
+
+**k = 7, negative (solver only):** `polysearch.py 7 20 49 1500 2 2000000 20`: all 94 lattices with 4 <= d1, d2 <= 9,
+0 <= off <= d1/2, area 20-49, 2 seeds each -> 188/188 MAKER (greedy) and 188/188 MAKER (pair-first).
+`polyopt.py` (160 s each, seed 1) on lattices (8,4,4), (8,4,5), (7,2,7): the search does reach tiles where mb3 finds
+no Maker proof within 14 Maker moves / 3e6 calls (25 such evaluations, some repeating a tile), but mb2 then finds a Maker win for all 25; no BREAKER. k=8 calibration runs on (6,0,5), (6,0,6), (7,2,5) did not reach a BREAKER either (14 MAKER, 1 UNKNOWN at 3e7 calls), so this search is weak: it does not rediscover a k=8 draw outside the 5x5 lattice.
+Pair-first always gave fast Maker wins (2-6 mb2 calls). Simple reason: a 2-cell target forces Breaker to answer
+inside it, so Maker can take any one cell of each pair she touches; a pair covers at most K-1 = 6 lines of its own
+direction, i.e. at most 3 lines per cell against the 4 per cell needed, so at least 1/4 of the lines need larger
+targets, and those overlap the paired cells. (For K=8 the numbers are 3.5 vs 4, for K=9 4 vs 4: the Hales-Jewett pairing.)
+Limits: greedy and pair-first are two fixed assignment rules, and the shape search is a heuristic; this rules out
+nothing in general. CEGAR over all assignments (HANDOFF_CODEX.md) is the exhaustive version for rectangles.
